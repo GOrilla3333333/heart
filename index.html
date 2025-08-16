@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Love You</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated background particles */
+        .bg-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.7;
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+                opacity: 1;
+            }
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        .love-message {
+            font-size: 4rem;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            margin-bottom: 2rem;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            }
+            to {
+                text-shadow: 0 0 30px rgba(255, 255, 255, 0.8), 0 0 40px rgba(255, 182, 193, 0.6);
+            }
+        }
+
+        .heart-button {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(238, 90, 82, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .heart-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(238, 90, 82, 0.6);
+        }
+
+        .heart-button:active {
+            transform: translateY(0);
+        }
+
+        .heart-button::before {
+            content: '💕';
+            margin-right: 10px;
+        }
+
+        /* Falling hearts */
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            color: #ff6b6b;
+            pointer-events: none;
+            z-index: 10;
+            animation: fall linear;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Heart variants */
+        .heart.variant1 { color: #ff6b6b; }
+        .heart.variant2 { color: #ffb3ba; }
+        .heart.variant3 { color: #ff8a95; }
+        .heart.variant4 { color: #ffc0cb; }
+
+        /* Heart size variants */
+        .heart.small { font-size: 1.5rem; }
+        .heart.medium { font-size: 2rem; }
+        .heart.large { font-size: 2.5rem; }
+
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background particles -->
+    <div class="bg-particles" id="bgParticles"></div>
+    
+    <!-- Hearts container -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Main content -->
+    <div class="main-container">
+        <h1 class="love-message">I Love You! ❤️</h1>
+        <button class="heart-button" onclick="dropHearts()">Click for Hearts</button>
+    </div>
+
+    <script>
+        // Create background particles
+        function createBackgroundParticles() {
+            const container = document.getElementById('bgParticles');
+            
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.width = Math.random() * 4 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Drop hearts function
+        function dropHearts() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            const heartSymbols = ['❤️', '💕', '💖', '💗', '💘', '💝', '💞'];
+            const variants = ['variant1', 'variant2', 'variant3', 'variant4'];
+            const sizes = ['small', 'medium', 'large'];
+            
+            // Create multiple hearts for each click
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = `heart ${variants[Math.floor(Math.random() * variants.length)]} ${sizes[Math.floor(Math.random() * sizes.length)]}`;
+                    heart.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                    
+                    // Random horizontal position
+                    heart.style.left = Math.random() * 100 + '%';
+                    
+                    // Random animation duration (fall speed)
+                    const duration = Math.random() * 3 + 2; // 2-5 seconds
+                    heart.style.animationDuration = duration + 's';
+                    
+                    heartsContainer.appendChild(heart);
+                    
+                    // Remove heart after animation completes
+                    setTimeout(() => {
+                        if (heart.parentNode) {
+                            heart.parentNode.removeChild(heart);
+                        }
+                    }, duration * 1000);
+                    
+                }, i * 50); // Stagger the heart creation
+            }
+            
+            // Add button click animation
+            const button = document.querySelector('.heart-button');
+            button.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                button.style.transform = 'scale(1)';
+            }, 100);
+        }
+
+        // Add keyboard support (spacebar or enter)
+        document.addEventListener('keydown', function(event) {
+            if (event.code === 'Space' || event.code === 'Enter') {
+                event.preventDefault();
+                dropHearts();
+            }
+        });
+
+        // Initialize background particles when page loads
+        window.addEventListener('load', createBackgroundParticles);
+
+        // Add some automatic ambient hearts occasionally
+        setInterval(() => {
+            if (Math.random() < 0.3) { // 30% chance every 3 seconds
+                const heartsContainer = document.getElementById('heartsContainer');
+                const heart = document.createElement('div');
+                heart.className = 'heart variant2 small';
+                heart.innerHTML = '💕';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = '8s';
+                heartsContainer.appendChild(heart);
+                
+                setTimeout(() => {
+                    if (heart.parentNode) {
+                        heart.parentNode.removeChild(heart);
+                    }
+                }, 8000);
+            }
+        }, 3000);
+    </script>
+</body>
+</html>
